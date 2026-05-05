@@ -1,0 +1,56 @@
+[project]
+name = "converter"
+version = "0.1.0"
+description = "GUI application for converting ML models to GGUF format"
+requires-python = ">=3.10"
+dependencies = [
+    "pyside6",
+    "torch",
+    "numpy",
+    "pyyaml",
+    "librosa",
+    "einops",
+    "gguf",
+    "transformers==4.57.6",
+    "onnxruntime-directml",
+    "pytest",
+    "pytest-qt",
+    "ruff",
+    "requests",
+    "requests-toolbelt",
+    "soundfile",
+    "accelerate",
+    "onnxscript",
+    "sentencepiece",
+    "nagisa",
+    "srt",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/converter"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[tool.pixi.pypi-dependencies]
+converter = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+start = "python -m converter"
+test = "pytest tests -v"
+lint = "ruff check src tests"
+
+[tool.pixi.environments]
+default = { features = [] }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]

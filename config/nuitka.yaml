@@ -1,0 +1,56 @@
+# Nuitka packaging configuration for Model Converter GUI
+# See: https://nuitka.net/doc/user-manual.html
+
+nuitka:
+  # Compiler settings
+  compiler:
+    msvc: "latest"        # Use latest MSVC (user has MSVC installed)
+    lto: "yes"            # Link-time optimization (10-30% performance gain)
+    pgo: false            # Profile-guided optimization (optional, slower build)
+  
+  # Output settings
+  output:
+    onefile: true         # Single executable file
+    standalone: true      # Self-contained, no external dependencies
+    output_dir: "dist"
+    output_filename: "ModelConverter.exe"
+  
+  # PySide6/Qt settings
+  qt:
+    enable_plugin: ["pyside6"]
+    include_qt_plugins:
+      - "platforms"       # Windows platform integration
+      - "styles"          # Application styles
+      - "iconengines"     # Icon support (SVG, etc.)
+      - "imageformats"    # Image format support (PNG, JPG, etc.)
+  
+  # Include settings
+  include:
+    # Main entry point
+    entry_point: "src/model_converter/__main__.py"
+    
+    # Package data to include
+    packages:
+      - "model_converter"
+    
+    # Data files to include (locales, configs)
+    data_files:
+      - "locales/*.json"
+      - "config/pipelines.yaml"
+  
+  # Optimization settings
+  optimization:
+    assume_yes_for_downloads: true
+    remove_output: true
+    show_progress: true
+    show_memory: false
+    verbose: false
+  
+  # Windows-specific settings
+  windows:
+    disable_console: true  # GUI app, no console window
+    icon: "resources/icon.ico"  # Application icon (if exists)
+    company_name: "Model Converter"
+    product_name: "Model Converter"
+    file_version: "1.0.0.0"
+    product_version: "1.0.0.0"

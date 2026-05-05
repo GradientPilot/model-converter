@@ -1,0 +1,9 @@
+{
+  "architectures": ["Qwen2ForCausalLM"],
+  "hidden_size": 896,
+  "intermediate_size": 4864,
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "vocab_size": 151936,
+  "model_type": "qwen2"
+}
